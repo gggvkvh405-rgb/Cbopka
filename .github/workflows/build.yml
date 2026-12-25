@@ -73,3 +73,39 @@ jobs:
           path: app/build/outputs/apk/universalFoss/debug/*.apk
           # a debug apk is only for trying the build, after a week it's just eating actions storage
           retention-days: 7
+
+  publish_debug_apk:
+    name: Publish ByAzen Debug APK
+    needs: build_debug
+    if: success() && github.ref == 'refs/heads/arena/46f1533d-cbopka'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Debug APK
+        uses: actions/download-artifact@v6
+        with:
+          name: byazen-universal-foss-debug
+          path: apk
+
+      - name: Publish Debug APK release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          apk_path="$(find apk -type f -name '*.apk' -print -quit)"
+          if [ -z "$apk_path" ]; then
+            echo "No APK found in the build artifact" >&2
+            exit 1
+          fi
+          cp "$apk_path" byazen-universal-foss-debug.apk
+          if ! gh release view byazen-debug >/dev/null 2>&1; then
+            gh api "repos/$GITHUB_REPOSITORY/releases" --method POST \
+              -f tag_name=byazen-debug \
+              -F target_commitish="$GITHUB_SHA" \
+              -f name="ByAzen Debug APK" \
+              -f body="Universal FOSS debug build for ByAzen. Debug-signed; for testing only." \
+              -F prerelease=true >/dev/null
+          fi
+          gh release upload byazen-debug byazen-universal-foss-debug.apk --clobber
