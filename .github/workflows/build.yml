@@ -89,6 +89,7 @@ jobs:
             exit 1
           fi
           cp "$apk_path" byazen-universal-foss-debug.apk
+          cp app/src/main/res/drawable/icon.png byazen-icon.png
           if ! gh release view byazen-debug >/dev/null 2>&1; then
             gh api "repos/$GITHUB_REPOSITORY/releases" --method POST \
               -f tag_name=byazen-debug \
@@ -97,4 +98,4 @@ jobs:
               -f body="Universal FOSS debug build for ByAzen. Debug-signed; for testing only." \
               -F prerelease=true >/dev/null
           fi
-          gh release upload byazen-debug byazen-universal-foss-debug.apk --clobber
+          gh release upload byazen-debug byazen-universal-foss-debug.apk byazen-icon.png --clobber

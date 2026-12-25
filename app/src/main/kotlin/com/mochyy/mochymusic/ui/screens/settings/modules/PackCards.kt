@@ -54,12 +54,12 @@ internal fun InstalledPackCard(pack: InstalledPackInfo, on: Boolean, onToggle: (
             .background(ModuleRowColor)
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
-        ModuleLogo(pack.packId, pack.name, size = 50, art = pack.iconPath, corner = 0.24f)
+        ModuleLogo(pack.packId, pack.displayName, size = 50, art = pack.iconPath, corner = 0.24f)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    pack.name,
+                    pack.displayName,
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,

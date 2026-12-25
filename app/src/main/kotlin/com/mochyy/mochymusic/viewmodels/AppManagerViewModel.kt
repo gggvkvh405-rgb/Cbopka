@@ -303,7 +303,7 @@ class AppManagerViewModel @Inject constructor(
         val graph = graphStore.graph.value ?: return savedTemplates.value
         val entries = registry.entries.value
         val lossless = losslessIds()
-        val packs = registry.installedPacks.value.map { pack -> GraphTemplates.Pack(pack.packId, pack.name, pack.providerIds.toSet()) }
+        val packs = registry.installedPacks.value.map { pack -> GraphTemplates.Pack(pack.packId, pack.displayName, pack.providerIds.toSet()) }
         val inputs = GraphTemplates.Inputs(SlotCandidates.installed(entries), currentOrders(), lossless, packs)
         return GraphTemplates.builtIn(graph, inputs) + savedTemplates.value
     }

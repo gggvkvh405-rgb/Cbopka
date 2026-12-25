@@ -153,7 +153,7 @@ private const val MarkViewportHeight = 235f
 private val Pivot = Offset(SplashViewport / 2f, SplashViewport / 2f)
 
 // everything the marks draw, plus room for the blur, in splash units
-private val ArtBounds = RectF(52f, 34f, 173f, 201f)
+private val ArtBounds = RectF(60f, 50f, 176f, 185f)
 
 // the layer the blur runs on: the marks, and the anime icon's circle as it winds up
 private val LayerBounds = RectF(28f, 28f, 207f, 207f)
@@ -427,27 +427,23 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
 /** the two marks, in the splash drawable's units, ready to draw at any scale */
 private class LaunchMarkArt {
     private val mark = path(
-        "M69 50V185M69 50H103C131 50 147 62 147 83C147 103 131 115 103 115H69" +
-            "M69 115H108C138 115 156 129 156 151C156 174 138 185 108 185H69"
-    )
+        "M116.174 103.957Q123.488 103.957 127.266 100.742Q131.043 97.527 131.043 91.258Q131.043 85.069 127.266 81.813Q123.488 78.558 116.174 78.558H99.054V103.957ZM117.219 156.442Q126.542 156.442 131.244 152.503Q135.946 148.565 135.946 140.608Q135.946 132.811 131.284 128.913Q126.623 125.015 117.219 125.015H99.054V156.442ZM145.993 113.28Q155.959 116.174 161.425 123.97Q166.89 131.767 166.89 143.099Q166.89 160.46 155.156 168.98Q143.421 177.5 119.469 177.5H68.11V57.5H114.566Q139.563 57.5 150.775 65.055Q161.988 72.611 161.988 89.248Q161.988 98.009 157.888 104.158Q153.789 110.306 145.993 113.28Z"
+    ).apply { fillType = Path.FillType.EVEN_ODD }
     private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
 
-    // The filled splash mark has a dark outer stroke; the in-app mark is a white outline.
+    // The filled splash mark is a solid B with a dark keyline; the flight ends as a white outline.
     private val fill = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 20f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
+        style = Paint.Style.FILL
     }
     private val darkOutline = paint(android.graphics.Color.BLACK) {
         style = Paint.Style.STROKE
-        strokeWidth = 26f
+        strokeWidth = 8f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
     private val lightOutline = paint(android.graphics.Color.WHITE) {
         style = Paint.Style.STROKE
-        strokeWidth = 16f
+        strokeWidth = 5f
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }

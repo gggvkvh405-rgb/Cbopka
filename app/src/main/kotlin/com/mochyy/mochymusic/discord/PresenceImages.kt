@@ -38,7 +38,8 @@ object PresenceImages {
     // bump with VERSION in the script: Discord keeps its own copy of each address
     private const val AssetsBase = "https://raw.githubusercontent.com/$GithubOwner/$GithubRepo/main/assets/discord/v1"
 
-    const val LogoUrl = "$AssetsBase/mochy.png"
+    // Keep the ByAzen logo independent of the upstream Mochy repository.
+    const val LogoUrl = "https://github.com/gggvkvh405-rgb/Cbopka/releases/download/byazen-debug/byazen-icon.png"
 
     fun statusUrl(status: PresencePicture.Status): String {
         val state = if (status.playing) "playing" else "paused"

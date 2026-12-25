@@ -54,7 +54,10 @@ data class InstalledPackInfo(
     /** it came inside mochy's own apk, so it can be switched off but not removed */
     val domains: Set<String> = emptySet(),
     val preinstalled: Boolean = false,
-)
+) {
+    /** Display-only rebrand; the signed pack index keeps its original name. */
+    val displayName: String get() = name.replace("Mochy", "ByAzen")
+}
 
 /** a verified .mochypck waiting in cache for user confirmation before installation */
 data class PreparedPack(

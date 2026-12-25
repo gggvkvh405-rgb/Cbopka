@@ -872,7 +872,7 @@ class ModuleRegistry @Inject constructor(
         val installed = MochyPackManager.install(context, prefs, prepared) ?: return null
         val packOrigin = ModuleOrigin.Pack(
             packId = installed.info.packId,
-            packName = installed.info.name,
+            packName = installed.info.displayName,
             packSha256 = installed.info.packSha256,
             official = installed.info.official,
             iconPath = installed.info.iconPath,
@@ -1133,7 +1133,7 @@ class ModuleRegistry @Inject constructor(
         val packProviders = loadedPacks.flatMap { pack ->
             val origin = ModuleOrigin.Pack(
                 packId = pack.info.packId,
-                packName = pack.info.name,
+                packName = pack.info.displayName,
                 packSha256 = pack.info.packSha256,
                 official = pack.info.official,
                 iconPath = pack.info.iconPath,

@@ -39,7 +39,10 @@ data class EssentialPack(
     val link: String,
     /** the release file's sha-256 when the list pins one, so a file swapped on the release is refused */
     val sha256: String?,
-)
+) {
+    /** Display-only rebrand; the signed list keeps its original metadata. */
+    val displayName: String get() = name.replace("Mochy", "ByAzen")
+}
 
 sealed interface EssentialList {
     data class Found(val packs: List<EssentialPack>) : EssentialList
