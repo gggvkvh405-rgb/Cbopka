@@ -1,0 +1,17 @@
+ByAzen Initial Release
+
+ByAzen is a rebranded fork of Mochy Music by realidkroo; original GPL-3.0 notices are retained.
+
+     Play music/videos from YouTube & YouTube Music (ad-free)
+
+     Download & cache for offline playback
+
+     Lyrics sync, silence skip, audio normalization
+
+     Smart suggestions (Quick Picks, Forgotten Favorites)
+
+     Material 3 design, dynamic themes
+
+     Android Auto & multilingual support
+
+ GitHub Repository

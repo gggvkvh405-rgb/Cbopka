@@ -1,0 +1,15 @@
+ByAzen — attribution and notices
+================================
+
+ByAzen is a rebranded and modified fork of Mochy Music.
+Original project: https://github.com/realidkroo/Mochy-Music
+Original author and contributors: realidkroo and the Mochy Music contributors.
+
+The original Mochy Music source is licensed under the GNU General Public License,
+version 3 (GPL-3.0). The complete original license is retained in LICENSE.
+The ByAzen rebrand changes are distributed under the same GPL-3.0 terms.
+
+The original copyright notices and third-party notices remain in the source tree,
+including app/src/main/assets/licenses/third_party_notices.txt and the native
+third-party NOTICE files. Upstream project names and service endpoints are retained
+where they are required for compatibility or attribution.

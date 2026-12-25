@@ -1,0 +1,17 @@
+ByAzen is a Material 3 music app for Android, rebranded from Mochy Music by realidkroo and its contributors. The original project is GPL-3.0 open source; see LICENSE and NOTICE.
+
+<br><b>Features:</b>
+
+- Play songs from YT/YT Music without ads
+- Background playback
+- Search songs, videos, albums, and playlists from YouTube Music
+- Library management
+- Cache and download songs for offline playback
+- Synchronized lyrics
+- Skip silence
+- Audio normalization
+- Dynamic theme
+- Localization
+- Android Auto support
+- Personalized quick picks
+- Material 3 design with a black-and-white ByAzen icon
